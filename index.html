@@ -4,35 +4,51 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>FloraDesk</title>
+    <script src="https://cdn.tailwindcss.com"></script>
   </head>
-  <body>
-    <header>
-      <h1>FloraDesk</h1>
+  <body class="bg-gray-900 text-white">
+    <header class="p-4 border-b border-gray-700">
+      <h1 class="text-2xl font-bold">FloraDesk</h1>
     </header>
 
-    <main>
-      <aside>
-        <section>
-          <h2>Météo</h2>
-          <label for="cityInput">Ville</label>
-          <div>
-            <input id="cityInput" type="text" placeholder="Ville" />
-            <button id="cityBtn">OK</button>
+    <main class="flex flex-col lg:flex-row gap-4 p-4">
+      <aside class="lg:w-80 flex flex-col gap-4">
+        <section class="bg-gray-800 p-4 rounded">
+          <h2 class="text-lg font-bold mb-2">Météo</h2>
+          <label for="cityInput" class="sr-only">Ville</label>
+          <div class="flex gap-2">
+            <input
+              id="cityInput"
+              type="text"
+              placeholder="Ville"
+              class="w-full p-2 rounded bg-gray-700 border border-gray-600"
+            />
+            <button id="cityBtn" class="bg-green-600 px-4 rounded">OK</button>
           </div>
-          <div id="weatherBox" aria-live="polite"></div>
+          <div id="weatherBox" class="mt-3" aria-live="polite"></div>
         </section>
 
-        <section>
-          <h2 id="formTitle">Ajouter une plante</h2>
+        <section class="bg-gray-800 p-4 rounded">
+          <h2 id="formTitle" class="text-lg font-bold mb-2">
+            Ajouter une plante
+          </h2>
           <form id="plantForm" novalidate>
             <input type="hidden" id="plantId" />
 
             <label for="nameInput">Nom</label>
-            <input id="nameInput" type="text" aria-describedby="nameError" />
-            <p id="nameError"></p>
+            <input
+              id="nameInput"
+              type="text"
+              aria-describedby="nameError"
+              class="w-full p-2 rounded bg-gray-700 border border-gray-600"
+            />
+            <p id="nameError" class="text-red-400 text-sm"></p>
 
             <label for="categoryInput">Catégorie</label>
-            <select id="categoryInput">
+            <select
+              id="categoryInput"
+              class="w-full p-2 mb-2 rounded bg-gray-700 border border-gray-600"
+            >
               <option>Plante d'intérieur</option>
               <option>Aromatique</option>
               <option>Arbre fruitier</option>
@@ -40,66 +56,105 @@
             </select>
 
             <label for="exposureInput">Exposition</label>
-            <select id="exposureInput">
+            <select
+              id="exposureInput"
+              class="w-full p-2 mb-2 rounded bg-gray-700 border border-gray-600"
+            >
               <option>Soleil</option>
               <option>Mi-ombre</option>
               <option>Ombre</option>
             </select>
 
             <label for="qtyInput">Quantité</label>
-            <input id="qtyInput" type="text" aria-describedby="qtyError" />
-            <p id="qtyError"></p>
+            <input
+              id="qtyInput"
+              type="text"
+              aria-describedby="qtyError"
+              class="w-full p-2 rounded bg-gray-700 border border-gray-600"
+            />
+            <p id="qtyError" class="text-red-400 text-sm"></p>
 
             <label for="priceInput">Prix (DH)</label>
-            <input id="priceInput" type="text" aria-describedby="priceError" />
-            <p id="priceError"></p>
+            <input
+              id="priceInput"
+              type="text"
+              aria-describedby="priceError"
+              class="w-full p-2 rounded bg-gray-700 border border-gray-600"
+            />
+            <p id="priceError" class="text-red-400 text-sm"></p>
 
             <label for="imageInput">Image (URL, optionnel)</label>
-            <input id="imageInput" type="text" aria-describedby="imageError" />
-            <p id="imageError"></p>
+            <input
+              id="imageInput"
+              type="text"
+              aria-describedby="imageError"
+              class="w-full p-2 rounded bg-gray-700 border border-gray-600"
+            />
+            <p id="imageError" class="text-red-400 text-sm"></p>
 
-            <div>
-              <button type="submit" id="saveBtn">Ajouter</button>
-              <button type="button" id="cancelBtn">Annuler</button>
+            <div class="flex gap-2 mt-3">
+              <button
+                type="submit"
+                id="saveBtn"
+                class="bg-green-600 px-4 py-2 rounded"
+              >
+                Ajouter
+              </button>
+              <button
+                type="button"
+                id="cancelBtn"
+                class="hidden bg-gray-600 px-4 py-2 rounded"
+              >
+                Annuler
+              </button>
             </div>
           </form>
         </section>
       </aside>
 
-      <div>
-        <section>
-          <div>
-            <p>Références</p>
-            <p id="kpiRefs">0</p>
+      <div class="flex-1">
+        <section class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+          <div class="bg-gray-800 p-4 rounded">
+            <p class="text-gray-400">Références</p>
+            <p id="kpiRefs" class="text-3xl font-bold">0</p>
           </div>
-          <div>
-            <p>Unités en stock</p>
-            <p id="kpiQty">0</p>
+          <div class="bg-gray-800 p-4 rounded">
+            <p class="text-gray-400">Unités en stock</p>
+            <p id="kpiQty" class="text-3xl font-bold">0</p>
           </div>
-          <div>
-            <p>Valeur (DH)</p>
-            <p id="kpiValue">0</p>
+          <div class="bg-gray-800 p-4 rounded">
+            <p class="text-gray-400">Valeur (DH)</p>
+            <p id="kpiValue" class="text-3xl font-bold">0</p>
           </div>
         </section>
 
-        <section>
-          <h2>Inventaire</h2>
+        <section class="bg-gray-800 p-4 rounded">
+          <h2 class="text-lg font-bold mb-2">Inventaire</h2>
 
-          <div>
+          <div class="flex flex-wrap gap-2 mb-4">
             <input
               id="searchInput"
               type="search"
               placeholder="Rechercher..."
               aria-label="Recherche"
+              class="flex-1 p-2 rounded bg-gray-700 border border-gray-600"
             />
-            <select id="filterSelect" aria-label="Catégorie">
+            <select
+              id="filterSelect"
+              aria-label="Catégorie"
+              class="p-2 rounded bg-gray-700 border border-gray-600"
+            >
               <option value="">Toutes les catégories</option>
               <option>Plante d'intérieur</option>
               <option>Aromatique</option>
               <option>Arbre fruitier</option>
               <option>Succulente</option>
             </select>
-            <select id="sortSelect" aria-label="Tri">
+            <select
+              id="sortSelect"
+              aria-label="Tri"
+              class="p-2 rounded bg-gray-700 border border-gray-600"
+            >
               <option value="">Trier par</option>
               <option value="nameAZ">Nom A-Z</option>
               <option value="nameZA">Nom Z-A</option>
@@ -110,13 +165,18 @@
             </select>
           </div>
 
-          <p id="message" aria-live="polite"></p>
-          <div id="plantList"></div>
+          <p id="message" class="text-gray-400" aria-live="polite"></p>
+          <div
+            id="plantList"
+            class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4"
+          ></div>
         </section>
       </div>
     </main>
 
-    <footer>FloraDesk - 2026</footer>
+    <footer class="p-4 border-t border-gray-700 text-gray-400">
+      FloraDesk - 2026
+    </footer>
 
     <script src="script.js"></script>
   </body>
