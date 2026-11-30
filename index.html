@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FloraDesk</title>
+  </head>
+  <body>
+    <header>
+      <h1>FloraDesk</h1>
+    </header>
+
+    <main>
+      <aside>
+        <section>
+          <h2>Météo</h2>
+          <label for="cityInput">Ville</label>
+          <div>
+            <input id="cityInput" type="text" placeholder="Ville" />
+            <button id="cityBtn">OK</button>
+          </div>
+          <div id="weatherBox" aria-live="polite"></div>
+        </section>
+
+        <section>
+          <h2 id="formTitle">Ajouter une plante</h2>
+          <form id="plantForm" novalidate>
+            <input type="hidden" id="plantId" />
+
+            <label for="nameInput">Nom</label>
+            <input id="nameInput" type="text" aria-describedby="nameError" />
+            <p id="nameError"></p>
+
+            <label for="categoryInput">Catégorie</label>
+            <select id="categoryInput">
+              <option>Plante d'intérieur</option>
+              <option>Aromatique</option>
+              <option>Arbre fruitier</option>
+              <option>Succulente</option>
+            </select>
+
+            <label for="exposureInput">Exposition</label>
+            <select id="exposureInput">
+              <option>Soleil</option>
+              <option>Mi-ombre</option>
+              <option>Ombre</option>
+            </select>
+
+            <label for="qtyInput">Quantité</label>
+            <input id="qtyInput" type="text" aria-describedby="qtyError" />
+            <p id="qtyError"></p>
+
+            <label for="priceInput">Prix (DH)</label>
+            <input id="priceInput" type="text" aria-describedby="priceError" />
+            <p id="priceError"></p>
+
+            <label for="imageInput">Image (URL, optionnel)</label>
+            <input id="imageInput" type="text" aria-describedby="imageError" />
+            <p id="imageError"></p>
+
+            <div>
+              <button type="submit" id="saveBtn">Ajouter</button>
+              <button type="button" id="cancelBtn">Annuler</button>
+            </div>
+          </form>
+        </section>
+      </aside>
+
+      <div>
+        <section>
+          <div>
+            <p>Références</p>
+            <p id="kpiRefs">0</p>
+          </div>
+          <div>
+            <p>Unités en stock</p>
+            <p id="kpiQty">0</p>
+          </div>
+          <div>
+            <p>Valeur (DH)</p>
+            <p id="kpiValue">0</p>
+          </div>
+        </section>
+
+        <section>
+          <h2>Inventaire</h2>
+
+          <div>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Rechercher..."
+              aria-label="Recherche"
+            />
+            <select id="filterSelect" aria-label="Catégorie">
+              <option value="">Toutes les catégories</option>
+              <option>Plante d'intérieur</option>
+              <option>Aromatique</option>
+              <option>Arbre fruitier</option>
+              <option>Succulente</option>
+            </select>
+            <select id="sortSelect" aria-label="Tri">
+              <option value="">Trier par</option>
+              <option value="nameAZ">Nom A-Z</option>
+              <option value="nameZA">Nom Z-A</option>
+              <option value="priceUp">Prix croissant</option>
+              <option value="priceDown">Prix décroissant</option>
+              <option value="qtyUp">Quantité croissante</option>
+              <option value="qtyDown">Quantité décroissante</option>
+            </select>
+          </div>
+
+          <p id="message" aria-live="polite"></p>
+          <div id="plantList"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer>FloraDesk - 2026</footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
