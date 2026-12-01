@@ -6,5 +6,6 @@ export async function getPlants() {
     throw new Error("Erreur " + response.status);
   }
 
-  return await response.json();
+ const data = await response.json();
+  return data.plants;
 }
