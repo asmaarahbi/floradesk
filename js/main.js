@@ -3,6 +3,8 @@ import { getPlants } from "./api.js"
 import { renderKpis, renderPlants } from "./render.js"
 import { validateForm, resetErrors, watchFields } from "./validation.js"
 import { loadWeather } from "./weather.js"
+import { getVisiblePlants } from "./filters.js"
+import { savePlants, loadPlants, loadCity } from "./storage.js"
 
 const message = document.getElementById("message")
 const form = document.getElementById("plantForm")
@@ -16,29 +18,47 @@ const saveBtn = document.getElementById("saveBtn")
  const cancelBtn = document.getElementById("cancelBtn")
  const formTitle = document.getElementById("formTitle")
  
+const searchInput = document.getElementById("searchInput")
+const filterSelect = document.getElementById("filterSelect")
+const sortSelect = document.getElementById("sortSelect")
 
 // La plante qu on est en train de modifier null  pour ajouter une nvelle plante
 let editedPlant = null
 
+
 // Affiche les kpis et les cartes
 function showAll() {
   renderKpis(state.plants)
-  renderPlants(state.plants, startEdit, removePlant)
+
+  // la liste filtree et triee
+  const list = getVisiblePlants(
+    state.plants,
+    searchInput.value,
+    filterSelect.value,
+    sortSelect.value
+  )
+
+  renderPlants(list, startEdit, removePlant)
 }
 
 
-
-
-
 async function startApp() {
-  try {
-    state.plants = await getPlants()
-  } catch (error) {
-    message.textContent = "Impossible de charger les plantes."
-    return;
+  const savedPlants = loadPlants()
+
+  if (savedPlants !== null) {
+    // On a des plantes sauvegardées et on les reprend
+    state.plants = savedPlants
+  } else {
+    // sinon on lit le fichier plants.json
+    try {
+      state.plants = await getPlants()
+    } catch (error) {
+      message.textContent = "Impossible de charger les plantes."
+      return
+    }
   }
 
- showAll()
+  showAll()
 }
 // formulaire ajouter une plante
 form.addEventListener("submit", function (event) {
@@ -49,7 +69,7 @@ form.addEventListener("submit", function (event) {
   }
 
   if (editedPlant === null) {
-    // AJOUT
+    // ajout 
     const newPlant = {
       id: Date.now(),
       name: nameInput.value.trim(),
@@ -63,7 +83,7 @@ form.addEventListener("submit", function (event) {
     }
     state.plants.push(newPlant)
   } else {
-    // MODIFICATION
+    // modification
     editedPlant.name = nameInput.value.trim()
     editedPlant.category = categoryInput.value
     editedPlant.exposition = exposureInput.value
@@ -71,7 +91,7 @@ form.addEventListener("submit", function (event) {
     editedPlant.price = Number(priceInput.value)
     editedPlant.image = imageInput.value.trim()
   }
-
+  savePlants(state.plants)
   resetForm()
   showAll()
 })
@@ -116,9 +136,11 @@ function removePlant(plant) {
 
   // si on modifie plt on remet le formulaire a zero
   if (editedPlant === plant) {
+      savePlants(state.plants)
     resetForm()
   }
 
+  savePlants(state.plants)
   showAll()
 }
 
@@ -129,11 +151,13 @@ cityBtn.addEventListener("click", function () {
   loadWeather(cityInput.value.trim())
 })
 
-cityInput.value = "Marrakech"
+cityInput.value = loadCity()
 loadWeather(cityInput.value)
 
 
 cancelBtn.addEventListener("click", resetForm)
-
+searchInput.addEventListener("input", showAll)
+filterSelect.addEventListener("change", showAll)
+sortSelect.addEventListener("change", showAll)
 watchFields()
 startApp()

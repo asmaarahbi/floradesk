@@ -1,5 +1,5 @@
 // Météo avec l'API Open-Meteo
-
+import { saveCity } from "./storage.js"
 const weatherBox = document.getElementById("weatherBox")
 
 export async function loadWeather(city) {
@@ -24,13 +24,13 @@ export async function loadWeather(city) {
 
     const place = geoData.results[0]
 
-    //  demander la météo de cet endroit
+    //  demander la meteo de cet endroit
     const weatherUrl = "https://api.open-meteo.com/v1/forecast?current=temperature_2m,precipitation,wind_speed_10m&latitude=" + place.latitude + "&longitude=" + place.longitude
     const weatherResponse = await fetch(weatherUrl)
     const weatherData = await weatherResponse.json()
     const weather = weatherData.current
 
-    //  un conseil simple pour l'arrosage
+    // conseil simple pour l'arrosage
     let advice = "Conditions normales : arrosage habituel."
     if (weather.precipitation > 0) {
       advice = "Risque de pluie : réduire l'arrosage extérieur."
@@ -38,6 +38,7 @@ export async function loadWeather(city) {
       advice = "Forte chaleur : surveiller l'hydratation."
     }
 
+    saveCity(city)
     weatherBox.innerHTML =
       '<p>' + place.name + '</p>' +
       '<p class="text-3xl font-bold">' + weather.temperature_2m + ' °C</p>' +
