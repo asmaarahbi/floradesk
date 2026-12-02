@@ -1,6 +1,7 @@
 import { state } from "./state.js";
 import { getPlants } from "./api.js";
 import { renderPlants } from "./render.js";
+import { watchFields } from "./validation.js";
 
 const message = document.getElementById("message");
 
@@ -14,5 +15,5 @@ async function startApp() {
 
   renderPlants(state.plants);
 }
-
+watchFields();
 startApp();
