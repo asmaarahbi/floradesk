@@ -2,6 +2,7 @@ import { state } from "./state.js"
 import { getPlants } from "./api.js"
 import { renderKpis, renderPlants } from "./render.js"
 import { validateForm, resetErrors, watchFields } from "./validation.js"
+import { loadWeather } from "./weather.js"
 
 const message = document.getElementById("message")
 const form = document.getElementById("plantForm")
@@ -120,6 +121,18 @@ function removePlant(plant) {
 
   showAll()
 }
+
+const cityInput = document.getElementById("cityInput")
+const cityBtn = document.getElementById("cityBtn")
+
+cityBtn.addEventListener("click", function () {
+  loadWeather(cityInput.value.trim())
+})
+
+cityInput.value = "Marrakech"
+loadWeather(cityInput.value)
+
+
 cancelBtn.addEventListener("click", resetForm)
 
 watchFields()
