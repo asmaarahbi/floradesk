@@ -39,6 +39,9 @@ function showAll() {
   )
 
   renderPlants(list, startEdit, removePlant)
+  if (list.length === 0 && state.plants.length > 0) {
+    message.textContent = "Aucun résultat pour cette recherche."
+  }
 }
 
 
