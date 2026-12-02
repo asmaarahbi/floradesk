@@ -19,7 +19,7 @@ export function renderKpis(plants) {
   document.getElementById("kpiValue").textContent = totalValue
 }
 
-export function renderPlants(list, onEdit)  {
+export function renderPlants(list, onEdit, onDelete)  {
   plantList.innerHTML = "";
 
   // si Liste vide on affiche un message
@@ -56,12 +56,15 @@ export function renderPlants(list, onEdit)  {
         '<p class="text-sm">' + plant.category + ' - ' + plant.exposition + '</p>' +
         '<p class="my-2">' + plant.quantity + ' unités - ' + plant.price + ' DH</p>' +
         '<button class="editBtn bg-green-600 px-3 py-1 rounded mr-2">Modifier</button>' +
+        '<button class="deleteBtn bg-red-600 px-3 py-1 rounded">Supprimer</button>' +
       '</div>';
 
     card.querySelector(".editBtn").addEventListener("click", function () {
       onEdit(plant);
     });
-
+     card.querySelector(".deleteBtn").addEventListener("click", function () {
+      onDelete(plant);
+    });
     plantList.appendChild(card);
   })
 }

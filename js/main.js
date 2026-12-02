@@ -5,15 +5,15 @@ import { validateForm, resetErrors, watchFields } from "./validation.js"
 
 const message = document.getElementById("message")
 const form = document.getElementById("plantForm")
-const nameInput = document.getElementById("nameInput")
+ const nameInput = document.getElementById("nameInput")
 const categoryInput = document.getElementById("categoryInput")
 const exposureInput = document.getElementById("exposureInput")
 const qtyInput = document.getElementById("qtyInput")
 const priceInput = document.getElementById("priceInput")
 const imageInput = document.getElementById("imageInput")
 const saveBtn = document.getElementById("saveBtn")
-const cancelBtn = document.getElementById("cancelBtn")
-const formTitle = document.getElementById("formTitle")
+ const cancelBtn = document.getElementById("cancelBtn")
+ const formTitle = document.getElementById("formTitle")
  
 
 // La plante qu on est en train de modifier null  pour ajouter une nvelle plante
@@ -22,7 +22,7 @@ let editedPlant = null
 // Affiche les kpis et les cartes
 function showAll() {
   renderKpis(state.plants)
-  renderPlants(state.plants, startEdit)
+  renderPlants(state.plants, startEdit, removePlant)
 }
 
 
@@ -75,7 +75,7 @@ form.addEventListener("submit", function (event) {
   showAll()
 })
 
-// Remplit le formulaire avec la plante à modifier
+// Remplit le formulaire avec la plante a modifier
 function startEdit(plant) {
   editedPlant = plant
 
@@ -92,7 +92,7 @@ function startEdit(plant) {
   form.scrollIntoView()
 }
 
-// Remet le formulaire à zéro
+// Remet le formulaire a zero
 function resetForm() {
   editedPlant = null
   form.reset()
@@ -101,7 +101,25 @@ function resetForm() {
   cancelBtn.classList.add("hidden")
   resetErrors()
 }
+// Supprime une plante après confirmation
+function removePlant(plant) {
+  const sure = confirm("Supprimer " + plant.name + " ?")
+  if (sure === false) {
+    return
+  }
 
+  // filtrer on garde toutes les plantes sauf cellecei
+  state.plants = state.plants.filter(function (p) {
+    return p !== plant
+  })
+
+  // si on modifie plt on remet le formulaire a zero
+  if (editedPlant === plant) {
+    resetForm()
+  }
+
+  showAll()
+}
 cancelBtn.addEventListener("click", resetForm)
 
 watchFields()
